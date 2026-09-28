@@ -25,6 +25,7 @@ falsch sein. Einträge ohne Präfix sind regulär durch die Kette gebaut.
 | B14 | Automatische Updates | P1 | approved | B11, B15 | 2026-08-25 · QA bestanden |
 | B15 | Menüleisten-Hub & Programminfo | P0 | approved | alle | 2026-08-25 · QA bestanden |
 | 16 | App-Store-Auslieferung | P1 | review | B01, B02, B08, B09, B11, B12, B14 | 2026-09-04 · Store-Paket unter `AppStore/` angelegt (T29a), Version auf 3.6.0. Offen: Screenshots (T29b), Zertifikate, Upload |
+| 17 | Agenten-Schnittstelle (MCP) | P2 | tasked | B01, B02, B03, B04, B09, B11, B15, 16 | 2026-09-28 · Aufgabenplan: 38 Aufgaben in fünf Ebenen, alle 61 AK und 15 EC zugeordnet; T01/T02 messen zuerst, was Apple nicht dokumentiert. Vorbild [moonjar.ai](https://moonjar.ai/) |
 
 **Alle fünfzehn Bestandsfeatures sind rückerfasst und geprüft.** Je Feature liegen
 `spec.md`, `design.md` und `qa-report.md` vor. Nächster Schritt ist die Auslieferung
@@ -34,6 +35,15 @@ von 3.5.0.
 (App-Store-Vertrieb stand unter *Nicht im Scope*, OF-01) und berührt sieben
 Bestandsfeatures, ohne eines davon zu ersetzen. Das PRD ist noch nicht nachgeführt —
 bis dahin widersprechen sich `docs/prd.md` und `features/16-app-store-auslieferung/spec.md`.
+
+**17 ist spezifiziert** (`features/17-agenten-schnittstelle/spec.md`). Vorbild ist
+Moonjar; übernommen werden der Kern — ein Agent wie Claude Code nimmt auf, beschriftet und
+sichert — und ein Präsentationsrahmen, den es auch im Editor gibt. Mockups, Effekte und
+Video bleiben Nicht-Ziel. Wie bei 16 ist das PRD noch nicht nachgeführt: 17 verschiebt
+*Nicht im Scope · Bildbearbeitung* und die Datenschutzzusage, und OF-11 ist mit der Spec
+entschieden. Der Entwurf (`design.md`) ist freigegeben, der Aufgabenplan (`tasks.md`) steht; die
+Store-Fassung mit 17 wird erst nach Annahme der ersten Einreichung aus 16 eingereicht.
+Nächster Schritt ist `/sdd-build 17`, beginnend mit den beiden Messungen T01 und T02.
 
 ## Stand
 

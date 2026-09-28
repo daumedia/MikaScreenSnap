@@ -171,6 +171,7 @@ spezifiziert werden.
 | B14 | Automatische Updates | P1 | Sparkle prüft den Appcast und installiert neue Versionen | — |
 | B15 | Menüleisten-Hub & Programminfo | P0 | Statusleistensymbol als einziger Einstiegspunkt, „Über"-Fenster | alle |
 | 16 | App-Store-Auslieferung | P1 | zweite Ausgabe mit Sandbox, ohne Sparkle, mit Ordnerwahl und Umzug — bis zur Einreichung | B01, B02, B08, B09, B11, B12, B14 |
+| 17 | Agenten-Schnittstelle (MCP) | P2 | lokaler MCP-Server: ein Agent wie Claude Code löst Aufnahmen aus, annotiert sie und legt sie im Verlauf ab. Vorbild [moonjar.ai](https://moonjar.ai/) — Umfang offen, siehe OF-11 | B01, B02, B03, B09 |
 
 **Erfassungsreihenfolge:** B01 → B02 → B04 → B09 → B05 → B06 → B08 → B14 → B12 → B03 → B10 → B11 → B13 → B07 → B15
 
@@ -181,7 +182,8 @@ der Nummer.
 
 Die sechs Punkte der Erfassung sind am 2026-08-25 entschieden (OF-01 und OF-02 am
 2026-09-03 fortgeschrieben). **Die drei Punkte aus Feature `16` sind am 2026-09-03
-ebenfalls entschieden** — offen ist davon nur noch eine Beschaffung, keine Frage:
+ebenfalls entschieden** — offen ist davon nur noch eine Beschaffung, keine Frage.
+**OF-11 kam am 2026-09-28 mit Feature `17` dazu und ist offen:**
 
 | # | Frage | Stand |
 |---|---|---|
@@ -189,6 +191,7 @@ ebenfalls entschieden** — offen ist davon nur noch eine Beschaffung, keine Fra
 | OF-08 | Welche Store-Kategorie und Alterseinstufung? | **Entschieden am 2026-09-03: *Utilities*, 4+.** Dort suchen Nutzer Screenshot-Werkzeuge; 4+, weil die Anwendung keine fremden Inhalte anzeigt |
 | OF-09 | Die MIT-Lizenz erlaubt jedem, dasselbe Binary unter eigenem Namen einzureichen — bleibt es dabei? | **Entschieden am 2026-09-03: MIT bleibt.** Kein Umsatz zu schützen; Apple prüft bei der Einreichung Rechte an Name und Symbol, nicht die Codelizenz |
 | OF-10 | Was geschieht mit dem zweiten Update-Repository `Mukaarts/MikaScreenSnap`? | **Entschieden am 2026-09-03: auslaufen lassen.** Beide `appcast.xml` sind heute byte-identisch. **Die Entscheidung hat eine Vorbedingung, ohne die sie das Gegenteil bewirkt:** Sparkle bevorzugt `SUFeedURL` aus `UserDefaults` gegenüber `Info.plist`, und die Anwendung löscht diesen Schlüssel nirgends. Wer nur aufhört, nach `Mukaarts` zu pushen, schneidet diese Installationen ab, statt sie umzuleiten. Nötig ist **zuerst** ein Update über `Mukaarts`, das den Schlüssel entfernt — erst danach greift `Info.plist` mit `daumedia`. Gehört zu B14, nicht zu Feature 16 |
+| OF-11 | Wie weit folgt Feature `17` dem Vorbild Moonjar? | **Offen seit 2026-09-28, zu klären in `/sdd-spec 17`.** Moonjar ist ein MCP-Server, über den ein Agent Screenshots, Geräte-Mockups, Collagen, Effekte (Motion Blur, Grain, Dither) und Videos erzeugt. Nur der Kern — Aufnahme und Annotation auf Zuruf eines Agenten — passt in den heutigen Umfang. **Zwei Punkte stoßen sich mit diesem Dokument:** Mockups, Collagen und Effekte fallen unter *Bildbearbeitung über Annotation hinaus*, Video unter *Bildschirmvideo* — beides mit OF-01 als Nicht-Ziel bestätigt. Und die Anwendung überträgt zwar selbst weiter nichts, reicht Bildschirminhalte damit aber an einen Agenten weiter, dessen Modell in der Regel in der Cloud läuft; der Satz *Alles bleibt auf dem Rechner* unter *Nicht im Scope* braucht dann eine Einschränkung. Die Ausschlussliste aus B02 muss für Agentenaufnahmen genauso gelten |
 
 Die entschiedenen Punkte der Erfassung:
 
